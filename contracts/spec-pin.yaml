@@ -21,7 +21,7 @@ leg_role: spec
 source_repository: opensoft/openAgent-spec
 submodule_path: "spec"
 
-commit: "8f3b8134648a9000bccec58cce511553e1a09209"
+commit: "e02e2091d9c0c0615134e59c13fe454a423b131c"
 revision_kind: commit
 
 digest_algorithm: sha256
