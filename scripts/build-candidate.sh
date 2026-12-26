@@ -15,7 +15,7 @@ root=$(git rev-parse HEAD)
 spec=$(git rev-parse "$root:spec")
 code=$(git rev-parse "$root:code")
 for leg in spec code; do
-  test "$(git -C "$leg" rev-parse HEAD)" = "$(git rev-parse "$root:$leg")"
+  [[ "$(git -C "$leg" rev-parse HEAD)" == "$(git rev-parse "$root:$leg")" ]]
 done
 version=v0.1.0-rc.1
 bundle="openAgent-$version"
