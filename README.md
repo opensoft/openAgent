@@ -16,6 +16,10 @@ The [ratified MVP](https://github.com/opensoft/openAgent-spec/blob/e02e2091d9c0c
 
 Read the [operational guide](https://github.com/opensoft/openAgent-code/blob/a4a6b66c5c3aaf2ad7fb02ec43babe0f13b6623f/OPERATIONS.md) for policy, compatibility and recovery boundaries. Native runtime wake and real-device acceptance require separate qualification. Live deployment remains on hold.
 
+## Feature 003 · Isolated pilot companion
+
+The [pilot package](code/pilot/README.md) wraps the original candidate and adds independent identity checks, a non-root central service and supervised Codex App Server and Claude Code channel adapters. The [isolated evidence](spec/specs/003-isolated-pilot/evidence.md) distinguishes synthetic protocol tests from real provider acceptance. The companion is separate from the unsigned RC1 draft. Live deployment remains on hold.
+
 ## How the pieces fit
 
 ```mermaid
