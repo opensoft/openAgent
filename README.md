@@ -52,7 +52,7 @@ Bootstrap runs the validators. With GNU Make installed, `make bootstrap` does th
 
 ## Run the isolated exchange
 
-Follow the [implementation guide](https://github.com/opensoft/openAgent-code/blob/e2a3c3ef950087bf40f96f553f711e1c0be9e181/README.md) from the pinned code directory. The runner uses a disposable PostgreSQL database, a temporary AgentTower registry and synthetic profiles. See the [compatibility matrix](https://github.com/opensoft/openAgent-spec/blob/da4fbde9cfcc74dd9a257a3e1a98d41af64b40e6/specs/001-isolated-communication/interfaces.md) for component responsibilities.
+Follow the [implementation guide](https://github.com/opensoft/openAgent-code/blob/ce64a74d433bf963aac63908268b333831c1015c/README.md) from the pinned code directory. The runner uses a disposable PostgreSQL database, a temporary AgentTower registry and synthetic profiles. See the [compatibility matrix](https://github.com/opensoft/openAgent-spec/blob/da4fbde9cfcc74dd9a257a3e1a98d41af64b40e6/specs/001-isolated-communication/interfaces.md) for component responsibilities.
 
 ## The lockstep invariant
 
