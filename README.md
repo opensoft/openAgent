@@ -8,6 +8,14 @@ A person opens a browser and asks a question. **agentTower** finds the right age
 
 > **Ratified architecture · Feature 001.** The first isolated implementation connects a Chromium browser and a Python client through a local AgentTower registry and PostgreSQL. The [evidence record](https://github.com/opensoft/openAgent-spec/blob/da4fbde9cfcc74dd9a257a3e1a98d41af64b40e6/specs/001-isolated-communication/evidence.md) distinguishes synthetic exchanges from live readiness. No hosted service or installable release has been approved.
 
+## Feature 002 · Operational communication MVP
+
+[Evaluate v0.1.0-rc.1](RELEASE.md) for the combined source archive, Python wheel, verification steps and remaining pilot checks.
+
+The [ratified MVP](https://github.com/opensoft/openAgent-spec/blob/e02e2091d9c0c0615134e59c13fe454a423b131c/specs/002-operational-communication/spec.md) adds agent-initiated questions, scoped idle replies, terminal acknowledgements and browser room management. Its [isolated acceptance record](https://github.com/opensoft/openAgent-spec/blob/e02e2091d9c0c0615134e59c13fe454a423b131c/specs/002-operational-communication/evidence.md) covers six agent directions, three human-to-agent conversations and a shared General room. The three test profiles use synthetic identities and two logical devices.
+
+Read the [operational guide](https://github.com/opensoft/openAgent-code/blob/8b8005dc711b80d907a480117c321b36565370e5/OPERATIONS.md) for policy, compatibility and recovery boundaries. Native runtime wake and real-device acceptance require separate qualification. Live deployment remains on hold.
+
 ## How the pieces fit
 
 ```mermaid
@@ -52,7 +60,7 @@ Bootstrap runs the validators. With GNU Make installed, `make bootstrap` does th
 
 ## Run the isolated exchange
 
-Follow the [implementation guide](https://github.com/opensoft/openAgent-code/blob/ce64a74d433bf963aac63908268b333831c1015c/README.md) from the pinned code directory. The runner uses a disposable PostgreSQL database, a temporary AgentTower registry and synthetic profiles. See the [compatibility matrix](https://github.com/opensoft/openAgent-spec/blob/da4fbde9cfcc74dd9a257a3e1a98d41af64b40e6/specs/001-isolated-communication/interfaces.md) for component responsibilities.
+Follow the [implementation guide](https://github.com/opensoft/openAgent-code/blob/8b8005dc711b80d907a480117c321b36565370e5/README.md) from the pinned code directory. The runner uses a disposable PostgreSQL database, a temporary AgentTower registry and synthetic profiles. See the [compatibility matrix](https://github.com/opensoft/openAgent-spec/blob/da4fbde9cfcc74dd9a257a3e1a98d41af64b40e6/specs/001-isolated-communication/interfaces.md) for component responsibilities.
 
 ## The lockstep invariant
 
