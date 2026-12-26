@@ -18,7 +18,7 @@ Read the [operational guide](https://github.com/opensoft/openAgent-code/blob/a4a
 
 ## Feature 003 · Isolated pilot companion
 
-The [pilot package](code/pilot/README.md) wraps the original candidate and adds independent identity checks, a non-root central service and supervised Codex App Server and Claude Code channel adapters. The [isolated evidence](spec/specs/003-isolated-pilot/evidence.md) distinguishes synthetic protocol tests from real provider acceptance. The companion is separate from the unsigned RC1 draft. Live deployment remains on hold.
+The [pilot package](https://github.com/opensoft/openAgent-code/blob/c711f910f9c1c65a4a5ffa7247f0bd7595f421d6/pilot/README.md) wraps the original candidate and adds independent identity checks, a non-root central service and supervised Codex App Server and Claude Code channel adapters. The [isolated evidence](https://github.com/opensoft/openAgent-spec/blob/4df9ce3caf5c22edc7b5a29f5d6da9cd34a4ec36/specs/003-isolated-pilot/evidence.md) distinguishes synthetic protocol tests from real provider acceptance. The companion is separate from the unsigned RC1 draft. Live deployment remains on hold.
 
 ## How the pieces fit
 
