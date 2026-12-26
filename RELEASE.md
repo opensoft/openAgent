@@ -18,7 +18,7 @@ Run the installed-wheel verification in [code/README.md](code/README.md) from th
 
 ## Reproduce the files
 
-Use a recursive Git checkout at the exact assembly revision in `REVISIONS` with both submodules at their recorded commits. Use GNU Make, Bash, GNU tar, gzip, coreutils and Python with the setuptools version in `code/pyproject.toml`. Run from the assembly root with an unused absolute destination.
+Use a recursive Git checkout at the exact assembly revision in `REVISIONS` with both submodules at their recorded commits. Use Git, Bash, GNU tar, gzip, coreutils and Python 3.12 or later with the setuptools version in `code/pyproject.toml`. Run from the assembly root with an unused absolute destination.
 
 ```sh
 bash scripts/build-candidate.sh "$PWD/.venv/rc1"

@@ -8,7 +8,9 @@ if [[ $# != 1 || "$1" != /* ]]; then
 fi
 export LC_ALL=C TZ=UTC PYTHONDONTWRITEBYTECODE=1
 umask 022
-make validate
+python3 -B scripts/validate-repository-naming.py --project project.yaml
+python3 -B scripts/validate-manifest.py
+python3 -B scripts/validate-pins.py
 root=$(git rev-parse HEAD)
 spec=$(git rev-parse "$root:spec")
 code=$(git rev-parse "$root:code")
