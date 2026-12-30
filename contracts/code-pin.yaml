@@ -21,7 +21,7 @@ leg_role: code
 source_repository: opensoft/openAgent-code
 submodule_path: "code"
 
-commit: "ec46780e6cdcd80763ad5a106a6eb3aef195c683"
+commit: "c54db9fbcb72c514205b7c5295117b2bda094221"
 revision_kind: commit
 
 digest_algorithm: sha256
