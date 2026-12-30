@@ -21,7 +21,7 @@ leg_role: code
 source_repository: opensoft/openAgent-code
 submodule_path: "code"
 
-commit: "c54db9fbcb72c514205b7c5295117b2bda094221"
+commit: "ab4e03bcbb17b308a85852f72b1df058557df909"
 revision_kind: commit
 
 digest_algorithm: sha256
@@ -36,7 +36,7 @@ digest_algorithm: sha256
 # <oid>`, so a leg's own pin moving is drift too.
 digest_definition: sorted-ls-tree-r-v1
 digests:
-  tree_sha256: "4a1e43d1bfa3536087131bc4ee8fc6c2b34f15682dc02478b66733de87e5e321"
+  tree_sha256: "9ab0fa6c04f9960b9a74ce624df25eb066381419f82ffa3d147ab8bc7b8a06c6"
 
 verify_pin: scripts/validate-pins.py
 resync_runbook: "README.md#the-lockstep-invariant"
