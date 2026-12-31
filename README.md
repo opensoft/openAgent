@@ -70,6 +70,16 @@ Follow the [implementation guide](https://github.com/opensoft/openAgent-code/blo
 
 Advance a leg by moving its submodule commit, the matching commit and tree digest under `contracts/`, and any workflow references together. Run `python3 scripts/validate-pins.py` before review. See [the assembly rules](AGENTS-shape.md) for the complete procedure.
 
+## The AgentTower pin
+
+AgentTower is an external dependency that you supply as a checkout. [`contracts/agenttower-pin.yaml`](contracts/agenttower-pin.yaml) records the commit this project was tested with. Before running the isolated exchange, check your checkout against it:
+
+```sh
+python3 scripts/validate-agenttower-pin.py --require-checkout --checkout /absolute/path/to/AgentTower
+```
+
+The check also reads `AGENTTOWER_SRC`. It refuses a checkout at another commit or with modified files, and it compares the pin with the tested revision named in the code leg's documents. The code leg's test runner does not run this check yet.
+
 ## License
 
 This repository uses templates from [openRepoShape](https://github.com/opensoft/openRepoShape/tree/472b3914883bd11bbff3a3ff3efa3125e36191e8) under [Apache 2.0](LICENSE). The project uses the same Apache 2.0 license as openRepoTools.
