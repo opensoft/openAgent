@@ -45,9 +45,10 @@ def read_pin(root: Path, findings: list[str]) -> dict[str, str]:
         return {}
     fields: dict[str, str] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
-        match = re.match(r"\s*([a-z_0-9]+):\s*\"?([^\"#]*?)\"?\s*(?:#.*)?$", line)
-        if match and match.group(2):
-            fields[match.group(1)] = match.group(2)
+        key, colon, rest = line.partition("#")[0].partition(":")
+        value = rest.strip().strip('"')
+        if colon and value:
+            fields[key.strip()] = value
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", fields.get("source_repository", "")):
         findings.append(f"{PIN}: source_repository is not an owner/name pair")
     if not HEX40.fullmatch(fields.get("commit", "")):
@@ -62,7 +63,8 @@ def read_pin(root: Path, findings: list[str]) -> dict[str, str]:
 
 
 def git(cwd: Path, *args: str) -> subprocess.CompletedProcess[bytes]:
-    return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, check=False)
+    """Run git in `cwd`. The arguments are fixed strings or the validated pin commit."""
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, check=False)
 
 
 def check_documents(root: Path, pin: dict[str, str], findings: list[str], notes: list[str]) -> None:
@@ -98,8 +100,9 @@ def tree_digest(checkout: Path, commit: str) -> str | None:
 
 
 def check_checkout(supplied: str, pin: dict[str, str], findings: list[str]) -> None:
-    top = git(Path(supplied), "rev-parse", "--show-toplevel")
-    if top.returncode != 0:
+    directory = Path(supplied).resolve()
+    top = git(directory, "rev-parse", "--show-toplevel") if directory.is_dir() else None
+    if top is None or top.returncode != 0:
         findings.append(f"{supplied} is not inside a git checkout")
         return
     checkout = Path(top.stdout.decode().strip())
@@ -110,7 +113,7 @@ def check_checkout(supplied: str, pin: dict[str, str], findings: list[str]) -> N
             f"but the pin is {pin['commit']}"
         )
         return
-    digest = tree_digest(checkout, head)
+    digest = tree_digest(checkout, pin["commit"])
     if digest != pin["tree_sha256"]:
         findings.append(
             f"the AgentTower checkout's tree digest is {digest}, "
@@ -123,13 +126,12 @@ def check_checkout(supplied: str, pin: dict[str, str], findings: list[str]) -> N
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--root", default=".", help="the assembly root (default: .)")
     parser.add_argument("--checkout", help="an AgentTower checkout, or a directory inside one")
     parser.add_argument("--require-checkout", action="store_true",
                         help="fail when no checkout is supplied")
     args = parser.parse_args()
 
-    root = Path(args.root)
+    root = Path(__file__).resolve().parent.parent
     findings: list[str] = []
     notes: list[str] = []
     pin = read_pin(root, findings)
