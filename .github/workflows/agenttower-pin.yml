@@ -1,0 +1,22 @@
+name: agenttower-pin
+
+# This project's own check, beside the shape's `validate` workflow. It checks
+# that `contracts/agenttower-pin.yaml` is well formed. It has no AgentTower
+# checkout and no legs, so the checkout and document checks run locally.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  agenttower-pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          persist-credentials: false
+      - run: python3 scripts/validate-agenttower-pin.py

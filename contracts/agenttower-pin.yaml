@@ -1,0 +1,33 @@
+schema_version: 1
+kind: pinned_contract_manifest
+
+# ===========================================================================
+# agenttower-pin.yaml — the AgentTower revision this project was tested with.
+#
+# AgentTower is an EXTERNAL DEPENDENCY. It is not a leg, not a submodule and
+# not a neutral product this project descends from, so `project.yaml` lists
+# nothing for it under `neutral_product_pins:`. You supply a checkout of it
+# yourself, and `scripts/validate-agenttower-pin.py` refuses one that is at a
+# different commit.
+#
+# The trusted referent is `commit` plus `digests.tree_sha256`, under the same
+# grammar as the leg pins. A pin never expresses a version range.
+#
+# TO ADVANCE IT: change `commit` and `tree_sha256` here and the tested
+# revision named in the code leg's README.md and OPERATIONS.md, then advance
+# the code leg, so this file and those documents agree.
+# ===========================================================================
+
+pin_role: dependency
+source_repository: opensoft/AgentTower
+materialization: supplied
+
+commit: "8a27d21613fc127681d4c5aa2c5b063618276545"
+revision_kind: commit
+
+digest_algorithm: sha256
+digest_definition: sorted-ls-tree-r-v1
+digests:
+  tree_sha256: "471f51ebfcadfc1f3415fd6b707cdc11eacef2f24c71930e9ed583f9b7f7e5d4"
+
+verify_pin: scripts/validate-agenttower-pin.py
