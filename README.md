@@ -78,7 +78,7 @@ AgentTower is an external dependency that you supply as a checkout. [`contracts/
 python3 scripts/validate-agenttower-pin.py --require-checkout --checkout /absolute/path/to/AgentTower
 ```
 
-The check also reads `AGENTTOWER_SRC`. It refuses a checkout at another commit or with modified files, and it compares the pin with the tested revision named in the code leg's documents. The code leg's test runner does not run this check yet.
+The check also reads `AGENTTOWER_SRC`. It refuses a checkout at another commit or with modified files, and it compares the pin with the tested revision named in the code leg's documents. Where the code leg's test runner names the commit it requires, the check compares that too. The code leg pinned here does not name one yet.
 
 ## License
 

@@ -7,8 +7,9 @@ This script checks three things, in order:
   1. THE PIN FILE is well formed: a repository, a 40-character commit and a
      sha256 tree digest.
   2. THE DOCUMENTS agree with it: every AgentTower commit named in the code
-     leg's README.md and OPERATIONS.md is the pinned commit. Skipped, and
-     said so, where the code leg is not checked out.
+     leg's README.md and OPERATIONS.md is the pinned commit, and so is the
+     commit its test runner refuses to differ from, where the runner names
+     one. Skipped, and said so, where the code leg is not checked out.
   3. A SUPPLIED CHECKOUT is at the pin: its HEAD is the pinned commit, its
      tree digest matches and no tracked file is modified.
 
@@ -34,6 +35,8 @@ PIN = Path("contracts") / "agenttower-pin.yaml"
 DOCUMENTS = ("README.md", "OPERATIONS.md")
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
+RUNNER = Path("tests") / "run.sh"
+RUNNER_COMMIT = re.compile(r"^AGENTTOWER_COMMIT=(\S+)$", re.MULTILINE)
 REFERENCE = re.compile(r"github\.com/([\w.-]+/[\w.-]+)/(?:tree|blob|commit)/([0-9a-f]{40})")
 
 
@@ -88,6 +91,16 @@ def check_documents(root: Path, pin: dict[str, str], findings: list[str], notes:
                 )
     if not seen:
         findings.append("the code leg's documents name no AgentTower commit to compare")
+    runner = code / RUNNER
+    named = RUNNER_COMMIT.findall(runner.read_text(encoding="utf-8")) if runner.is_file() else []
+    if not named:
+        notes.append(f"runner not checked: code/{RUNNER} names no AgentTower commit")
+    for commit in named:
+        if commit != pin["commit"]:
+            findings.append(
+                f"code/{RUNNER} refuses any AgentTower commit but {commit}, "
+                f"but the pin is {pin['commit']}"
+            )
 
 
 def tree_digest(checkout: Path, commit: str) -> str | None:
